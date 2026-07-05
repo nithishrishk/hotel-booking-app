@@ -8,10 +8,10 @@ import { authGuard } from './core/guards/auth.guard';
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   
-  // Owner Routes
+
   { path: 'owner/rooms', component: RoomsListComponent, canActivate: [authGuard], data: { roles: ['Owner'] } },
   
-  // Customer Routes
+
   { path: 'customer/book-room', component: BookRoomComponent, canActivate: [authGuard], data: { roles: ['Customer'] } },
   { path: 'customer/my-bookings', component: MyBookingsComponent, canActivate: [authGuard], data: { roles: ['Customer'] } },
   

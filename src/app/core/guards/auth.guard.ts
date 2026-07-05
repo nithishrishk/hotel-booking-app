@@ -8,7 +8,7 @@ export const authGuard: CanActivateFn = (route, state) => {
   
   const currentUser = authService.currentUserValue;
   if (currentUser) {
-    // Check if route is restricted by role
+
     if (route.data['roles'] && route.data['roles'].indexOf(currentUser.role) === -1) {
       router.navigate(['/']);
       return false;

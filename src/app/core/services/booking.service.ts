@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Result } from '../models/result.model';
 import { environment } from '../../../environments/environment';
 
 export interface BookRoomDto {
@@ -24,11 +25,11 @@ export class BookingService {
 
   constructor(private http: HttpClient) { }
 
-  bookRoom(booking: BookRoomDto): Observable<any> {
-    return this.http.post<any>(this.apiUrl, booking);
+  bookRoom(booking: BookRoomDto): Observable<Result<boolean>> {
+    return this.http.post<Result<boolean>>(`${this.apiUrl}/book-room`, booking);
   }
 
-  getMyBookings(): Observable<UserBooking[]> {
-    return this.http.get<UserBooking[]>(`${this.apiUrl}/my-bookings`);
+  getMyBookings(): Observable<Result<UserBooking[]>> {
+    return this.http.post<Result<UserBooking[]>>(`${this.apiUrl}/my-bookings`, null);
   }
 }

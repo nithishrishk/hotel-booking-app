@@ -18,7 +18,11 @@ export class MyBookingsComponent implements OnInit {
 
   ngOnInit() {
     this.bookingService.getMyBookings().subscribe({
-      next: (data) => this.bookings = data,
+      next: (res) => {
+        if (res.isSuccess && res.data) {
+          this.bookings = res.data;
+        }
+      },
       error: (err) => console.error(err)
     });
   }

@@ -36,7 +36,11 @@ export class RoomsListComponent implements OnInit {
     if (!this.selectedDate) return;
     const dateStr = this.selectedDate.toISOString().split('T')[0];
     this.roomService.getRoomsStatus(dateStr).subscribe({
-      next: (data) => this.rooms = data,
+      next: (res) => {
+        if (res.isSuccess && res.data) {
+          this.rooms = res.data;
+        }
+      },
       error: (err) => console.error(err)
     });
   }
@@ -75,7 +79,7 @@ export class RoomsListComponent implements OnInit {
         roomNo: room.roomNo,
         roomType: room.roomType,
         isActive: room.isActive,
-        roomStatus: room.isActive ? 'Active' : 'Maintenance' // Mapping for older records if needed
+        roomStatus: room.isActive ? 'Active' : 'Maintenance'
       }
     });
 
@@ -89,11 +93,15 @@ export class RoomsListComponent implements OnInit {
   deleteRoom(room: RoomStatus) {
     if (confirm(`Are you sure you want to delete room ${room.roomNo}?`)) {
       this.roomService.deleteRoom(room.id).subscribe({
-        next: () => {
-          this.fetchRooms();
+        next: (res) => {
+          if (res.isSuccess) {
+            this.fetchRooms();
+          } else {
+            alert(res.message || 'Failed to delete room');
+          }
         },
         error: (err) => {
-          alert(err.error?.message || 'Failed to delete room');
+          alert('Failed to delete room');
         }
       });
     }

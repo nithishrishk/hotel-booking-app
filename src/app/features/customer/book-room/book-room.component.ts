@@ -38,7 +38,7 @@ export class BookRoomComponent {
     if (this.bookForm.valid) {
       const formValue = this.bookForm.value;
       
-      // format dates to YYYY-MM-DD
+
       const payload = {
         ...formValue,
         fromDate: formValue.fromDate.toISOString().split('T')[0],
@@ -47,8 +47,12 @@ export class BookRoomComponent {
 
       this.bookingService.bookRoom(payload).subscribe({
         next: (res) => {
-          this.snackBar.open(res.message || 'Room booked successfully', 'Close', { duration: 3000 });
-          this.router.navigate(['/customer/my-bookings']);
+          if (res.isSuccess) {
+            this.snackBar.open(res.message || 'Room booked successfully', 'Close', { duration: 3000 });
+            this.router.navigate(['/customer/my-bookings']);
+          } else {
+            this.snackBar.open(res.message || 'Failed to book room', 'Close', { duration: 3000 });
+          }
         },
         error: (err) => {
           this.snackBar.open(err.error?.message || 'Failed to book room', 'Close', { duration: 3000 });

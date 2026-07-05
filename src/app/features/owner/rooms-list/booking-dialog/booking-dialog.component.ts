@@ -10,6 +10,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environment';
+import { Result } from '../../../../core/models/result.model';
 
 export interface UserBooking {
   bookingId: number;
@@ -56,8 +57,12 @@ export class BookingDialogComponent implements OnInit {
       const dateStr = this.selectedDate.toISOString().split('T')[0];
       url += `?date=${dateStr}`;
     }
-    this.http.get<UserBooking[]>(url).subscribe({
-      next: (data) => this.bookings = data,
+    this.http.post<Result<UserBooking[]>>(url, null).subscribe({
+      next: (res) => {
+        if (res.isSuccess && res.data) {
+          this.bookings = res.data;
+        }
+      },
       error: (err) => console.error(err)
     });
   }

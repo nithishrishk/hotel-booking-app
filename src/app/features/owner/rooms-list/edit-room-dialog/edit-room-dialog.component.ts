@@ -59,13 +59,17 @@ export class EditRoomDialogComponent {
         isAC: this.data.isAC || false,
         price: this.data.price || 0
       }).subscribe({
-        next: () => {
-          this.snackBar.open('Room added successfully', 'Close', { duration: 3000 });
-          this.dialogRef.close(true);
+        next: (res) => {
+          if (res.isSuccess) {
+            this.snackBar.open('Room added successfully', 'Close', { duration: 3000 });
+            this.dialogRef.close(true);
+          } else {
+            this.snackBar.open(res.message || 'Failed to add room', 'Close', { duration: 3000 });
+          }
         },
         error: (err) => {
           console.error(err);
-          this.snackBar.open(err.error?.message || 'Failed to add room', 'Close', { duration: 3000 });
+          this.snackBar.open('Failed to add room', 'Close', { duration: 3000 });
         }
       });
     } else {
@@ -74,9 +78,13 @@ export class EditRoomDialogComponent {
         isActive: this.data.roomStatus === 'Active',
         roomStatus: this.data.roomStatus || 'Active'
       }).subscribe({
-        next: () => {
-          this.snackBar.open('Room updated successfully', 'Close', { duration: 3000 });
-          this.dialogRef.close(true);
+        next: (res) => {
+          if (res.isSuccess) {
+            this.snackBar.open('Room updated successfully', 'Close', { duration: 3000 });
+            this.dialogRef.close(true);
+          } else {
+            this.snackBar.open(res.message || 'Failed to update room', 'Close', { duration: 3000 });
+          }
         },
         error: (err) => {
           console.error(err);

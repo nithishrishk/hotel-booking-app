@@ -43,7 +43,11 @@ export class LoginComponent {
       const { username, password } = this.loginForm.value;
       this.authService.login(username, password).subscribe({
         next: (res) => {
-          this.redirectBasedOnRole(res.role);
+          if (res.isSuccess && res.data) {
+            this.redirectBasedOnRole(res.data.role);
+          } else {
+            this.snackBar.open(res.message || 'Invalid credentials', 'Close', { duration: 3000 });
+          }
         },
         error: () => {
           this.snackBar.open('Invalid credentials', 'Close', { duration: 3000 });
@@ -56,12 +60,16 @@ export class LoginComponent {
     if (this.socialLoginForm.valid) {
       const { username, provider } = this.socialLoginForm.value;
       
-      // We use the username as the providerId for the mock, so you can log back into the same account!
+
       const mockId = `mock-id-${username}`;
       
       this.authService.socialLogin(provider, mockId, username).subscribe({
         next: (res) => {
-          this.redirectBasedOnRole(res.role);
+          if (res.isSuccess && res.data) {
+            this.redirectBasedOnRole(res.data.role);
+          } else {
+            this.snackBar.open(res.message || 'Social login failed', 'Close', { duration: 3000 });
+          }
         },
         error: () => {
           this.snackBar.open('Social login failed', 'Close', { duration: 3000 });

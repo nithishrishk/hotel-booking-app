@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Result } from '../models/result.model';
 import { environment } from '../../../environments/environment';
 
 export interface RoomStatus {
@@ -26,19 +27,19 @@ export class RoomService {
 
   constructor(private http: HttpClient) { }
 
-  getRoomsStatus(date: string): Observable<RoomStatus[]> {
-    return this.http.get<RoomStatus[]>(`${this.apiUrl}/status?date=${date}`);
+  getRoomsStatus(date: string): Observable<Result<RoomStatus[]>> {
+    return this.http.post<Result<RoomStatus[]>>(`${this.apiUrl}/status?date=${date}`, null);
   }
 
-  addRoom(room: AddRoomDto): Observable<any> {
-    return this.http.post<any>(this.apiUrl, room);
+  addRoom(room: AddRoomDto): Observable<Result<boolean>> {
+    return this.http.post<Result<boolean>>(`${this.apiUrl}/add-room`, room);
   }
 
-  updateRoom(id: number, data: { roomType: string, isActive: boolean, roomStatus: string }): Observable<any> {
-    return this.http.put<any>(`${this.apiUrl}/${id}`, data);
+  updateRoom(id: number, data: { roomType: string, isActive: boolean, roomStatus: string }): Observable<Result<boolean>> {
+    return this.http.post<Result<boolean>>(`${this.apiUrl}/update-room/${id}`, data);
   }
 
-  deleteRoom(id: number): Observable<any> {
-    return this.http.delete<any>(`${this.apiUrl}/${id}`);
+  deleteRoom(id: number): Observable<Result<string>> {
+    return this.http.post<Result<string>>(`${this.apiUrl}/delete-room/${id}`, null);
   }
 }

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Result } from '../models/result.model';
 import { BehaviorSubject, tap, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
@@ -22,19 +23,23 @@ export class AuthService {
     return this.currentUserSubject.value;
   }
 
-  login(username: string, password: string): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, { username, password })
-      .pipe(tap(user => {
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        this.currentUserSubject.next(user);
+  login(username: string, password: string): Observable<Result<AuthResponse>> {
+    return this.http.post<Result<AuthResponse>>(`${this.apiUrl}/login`, { username, password })
+      .pipe(tap(res => {
+        if (res.isSuccess && res.data) {
+          localStorage.setItem('currentUser', JSON.stringify(res.data));
+          this.currentUserSubject.next(res.data);
+        }
       }));
   }
 
-  socialLogin(provider: string, providerId: string, username: string): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/social-login`, { provider, providerId, username })
-      .pipe(tap(user => {
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        this.currentUserSubject.next(user);
+  socialLogin(provider: string, providerId: string, username: string): Observable<Result<AuthResponse>> {
+    return this.http.post<Result<AuthResponse>>(`${this.apiUrl}/social-login`, { provider, providerId, username })
+      .pipe(tap(res => {
+        if (res.isSuccess && res.data) {
+          localStorage.setItem('currentUser', JSON.stringify(res.data));
+          this.currentUserSubject.next(res.data);
+        }
       }));
   }
 
