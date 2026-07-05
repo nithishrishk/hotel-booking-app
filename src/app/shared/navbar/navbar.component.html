@@ -1,0 +1,19 @@
+<mat-toolbar color="primary">
+  <span>Hotel Booking</span>
+  <span class="spacer" style="flex: 1 1 auto;"></span>
+  <ng-container *ngIf="currentUser$ | async as user; else notLoggedIn">
+    <span class="user-greeting">Welcome, {{ user.username }} ({{ user.role }})</span>
+    <ng-container *ngIf="user.role === 'Owner'">
+    </ng-container>
+    <ng-container *ngIf="user.role === 'Customer'">
+      <a mat-button routerLink="/customer/book-room">Book Room</a>
+      <a mat-button routerLink="/customer/my-bookings">My Bookings</a>
+    </ng-container>
+    <button mat-icon-button (click)="logout()" title="Logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </ng-container>
+  <ng-template #notLoggedIn>
+    <a mat-button routerLink="/login">Login</a>
+  </ng-template>
+</mat-toolbar>

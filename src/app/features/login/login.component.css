@@ -1,0 +1,24 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 50px;
+}
+.login-card {
+  width: 400px;
+}
+.social-login-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  align-items: center;
+}
+.full-width {
+  width: 100%;
+}
+
+/* Ensure no stray scrollbars appear in the tab body */
+::ng-deep .mat-mdc-tab-body-content {
+  overflow: hidden !important;
+}
